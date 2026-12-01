@@ -4,13 +4,26 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "24.22.1"
+    "node": "26.x"
   },
   "scripts": {
-    "pre": "prettier --write . && eslint . && tsc --noEmit",
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "pre": "prettier --write . && eslint . && tsc --noEmit && npm audit",
+    "dev": "npm run docker:dev && npm run docker:dev:logs",
+    "logs": "npm run docker:dev:logs",
+    "stop": "npm run docker:dev:stop",
+    "down": "npm run docker:dev:down",
+    "reset": "npm run docker:dev:reset",
+    "next:dev": "next dev",
+    "next:build": "next build",
+    "next:start": "next start",
+    "docker:dev": "node docker/setup-env.mjs && docker compose -f compose.yaml -f compose.local.yaml -f compose.dev.yaml up --build --renew-anon-volumes --remove-orphans -d --wait --wait-timeout 180",
+    "docker:dev:logs": "docker compose -f compose.yaml -f compose.local.yaml -f compose.dev.yaml logs -f nextjs",
+    "docker:dev:stop": "docker compose -f compose.yaml -f compose.local.yaml -f compose.dev.yaml stop",
+    "docker:dev:down": "docker compose -f compose.yaml -f compose.local.yaml -f compose.dev.yaml down",
+    "docker:dev:reset": "docker compose -f compose.yaml -f compose.local.yaml -f compose.dev.yaml down --volumes",
+    "db:backup": "node docker/backup-db.mjs",
+    "test:stack": "node docker/test-stack.mjs",
+    "audit:production": "npm audit --omit=dev",
     "lint": "eslint",
     "check": "eslint . && tsc --noEmit",
     "format": "prettier --write .",
@@ -21,6 +34,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.24.0",
+    "mongodb": "^7.9.1",
     "next": "^16.3.8",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -37,9 +51,9 @@
     "eslint-config-next": "^16.3.8",
     "prettier": "^3.9.5",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "shadcn": "^4.21.3",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "shadcn": "^4.21.3"
+    "typescript": "^5"
   },
   "overrides": {
     "@types/react": "19.2.18",

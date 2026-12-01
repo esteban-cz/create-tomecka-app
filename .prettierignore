@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+backups/
+.env*
+*.pem
+*.key
+package-lock.json

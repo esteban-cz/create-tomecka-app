@@ -1,0 +1,7 @@
+services:
+  nextjs:
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+  mongonaut:
+    ports:
+      - '127.0.0.1:${MONGONAUT_PORT:-3030}:3030'
